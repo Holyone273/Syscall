@@ -34,6 +34,8 @@ int             fileread(struct file*, uint64, int n);
 int             filestat(struct file*, uint64 addr);
 int             filewrite(struct file*, uint64, int n);
 
+uint64          nopenfiles_count(void);
+
 // fs.c
 void            fsinit(int);
 int             dirlink(struct inode*, char*, uint);
@@ -63,6 +65,8 @@ void            ramdiskrw(struct buf*);
 void*           kalloc(void);
 void            kfree(void *);
 void            kinit(void);
+
+uint64          freemem_count(void);
 
 // log.c
 void            initlog(int, struct superblock*);
@@ -106,6 +110,8 @@ void            yield(void);
 int             either_copyout(int user_dst, uint64 dst, void *src, uint64 len);
 int             either_copyin(void *dst, int user_src, uint64 src, uint64 len);
 void            procdump(void);
+
+uint64          nproc_count(void);
 
 // swtch.S
 void            swtch(struct context*, struct context*);
