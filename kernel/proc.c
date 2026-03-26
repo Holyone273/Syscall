@@ -710,8 +710,8 @@ nproc_count(void)
     if (p -> state != UNUSED)
     {
       count++;
-      release(&p -> lock);
     }
-    return count;
+    release(&p -> lock);
   }
+  return count;
 }

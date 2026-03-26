@@ -195,7 +195,7 @@ nopenfiles_count(void)
     {
       count++;
     }
-    release(&ftable.lock);
-    return count;
   }
+  release(&ftable.lock);
+  return count;
 }

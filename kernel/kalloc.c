@@ -98,7 +98,7 @@ freemem_count(void)
 {
   struct run *r;
   uint64 count = 0;
-  acquire(&kmam.lock);
+  acquire(&kmem.lock);
   r = kmem.freelist;
 
   while(r)

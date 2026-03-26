@@ -41,3 +41,9 @@ void *memcpy(void *, const void *, uint);
 // umalloc.c
 void* malloc(uint);
 void free(void*);
+
+
+// lab 1
+int trace(int);
+struct sysinfo;
+int sysinfo(struct sysinfo *);
