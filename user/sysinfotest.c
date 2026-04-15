@@ -150,16 +150,14 @@ main(int argc, char *argv[])
     printf("FAILED: sysinfo call failed\n");
     exit(1);
   }
+
+  testcall();
+  testmem();
+  testproc();
+
   printf("freemem    = %lu bytes\n", info.freemem);
   printf("nproc      = %lu\n", info.nproc);
   printf("nopenfiles = %lu\n", info.nopenfiles);
   printf("sysinfotest: OK\n");
   exit(0);
-
-//   printf("sysinfotest: start\n");
-//   testcall();
-//   testmem();
-//   testproc();
-//   printf("sysinfotest: OK\n");
-//   exit(0);
 }
