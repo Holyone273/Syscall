@@ -506,7 +506,7 @@ void vmprint_level(pagetable_t pagetable, int level)
         uint64 pa = PTE2PA(pte);
         printf("%d: pte %ld pa %ld\n", i, pte, pa);
 
-        if (level < 2 && (pte & (PTE_R | PTE_W | PTE_X)) == 0)
+        if ((pte & (PTE_R | PTE_W | PTE_X)) == 0)
         {
           pagetable_t child = (pagetable_t)pa;
           vmprint_level(child, level + 1);
