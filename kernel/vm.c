@@ -487,10 +487,41 @@ copyinstr(pagetable_t pagetable, char *dst, uint64 srcva, uint64 max)
 }
 
 
+// Thêm hàm này
+void vmprint_level(pagetable_t pagetable, int level)
+{
+  for (int i = 0; i < 512; i++)
+  {
+    pte_t pte = pagetable[i];
+    if (pte & PTE_V)
+    {
+        for (int j = 0; j <= level; j++)
+        {
+          printf("..");
+          if (j < level)
+          {
+            printf("  ");
+          }
+        }
+        uint64 pa = PTE2PA(pte);
+        printf("%d: pte %ld pa %ld\n", i, pte, pa);
+
+        if (level < 2 && (pte & (PTE_R | PTE_W | PTE_X)) == 0)
+        {
+          pagetable_t child = (pagetable_t)pa;
+          vmprint_level(child, level + 1);
+        }
+    }
+  }
+}
+
+
 #ifdef LAB_PGTBL
 void
 vmprint(pagetable_t pagetable) {
   // your code here
+  printf("page table %p\n", pagetable);
+  vmprint_level(pagetable, 0);
 }
 #endif
 
